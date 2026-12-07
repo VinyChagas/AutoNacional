@@ -45,6 +45,7 @@ import relatoriosRouter from './routers/relatorios';
 import dashboardRouter from './routers/dashboard';
 import nfseRouter from './routers/nfse';
 import metricsRouter from './routers/metrics';
+import conversorRouter from './routers/conversor';
 import { carregarCertificadoPorCnpj } from './services/certificate-loader';
 import { iniciarRelatorio2Captcha } from './automation/captcha-report';
 import { aplicarBootstrapCanalHomologacao } from './automation/nfse/homologacao/bootstrap-canal-homologacao';
@@ -112,6 +113,7 @@ app.use('/api/relatorios', relatoriosRouter);
 app.use('/api/dashboard', dashboardRouter);
 app.use('/api/nfse', nfseRouter);
 app.use('/api/metrics', metricsRouter);
+app.use('/api/conversor', conversorRouter);
 
 app.use(errorHandler);
 

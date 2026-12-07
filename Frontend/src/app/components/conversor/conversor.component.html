@@ -1,0 +1,127 @@
+<div class="conversor-page">
+  <div class="conversor-container">
+    <header class="conversor-header">
+      <div>
+        <h1 class="conversor-title">Conversor</h1>
+        <p class="conversor-subtitle">
+          Gera o DANFSe (PDF) oficial a partir dos XMLs da NFS-e nacional.
+          Cada PDF é salvo na mesma pasta do XML correspondente.
+        </p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2 class="card-title">Pasta de XMLs</h2>
+      <p class="card-desc">
+        Selecione a pasta no Mac ou informe o caminho absoluto. Subpastas também são analisadas.
+      </p>
+
+      <div class="modo-row">
+        @if (suportaSeletorNativo) {
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="converterComSeletorNativo()"
+            [disabled]="convertendo"
+          >
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+            </svg>
+            {{ convertendo ? 'Convertendo…' : 'Selecionar pasta e converter' }}
+          </button>
+        }
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="modo = modo === 'caminho' ? 'seletor' : 'caminho'"
+          [disabled]="convertendo"
+        >
+          {{ modo === 'caminho' ? 'Ocultar caminho' : 'Usar caminho absoluto' }}
+        </button>
+      </div>
+
+      @if (modo === 'caminho' || !suportaSeletorNativo) {
+        <div class="field-row">
+          <label class="field-label" for="pasta">Caminho absoluto da pasta</label>
+          <div class="path-row">
+            <input
+              id="pasta"
+              type="text"
+              class="field-input"
+              [(ngModel)]="pasta"
+              placeholder="/Users/seu-usuario/Downloads/notas"
+              [disabled]="convertendo"
+            />
+            <button
+              type="button"
+              class="btn btn-primary"
+              (click)="converterPorCaminho()"
+              [disabled]="convertendo || !pasta.trim()"
+            >
+              {{ convertendo ? 'Convertendo…' : 'Converter' }}
+            </button>
+          </div>
+          <span class="helper">
+            Ex.: no Finder, clique com a tecla Option pressionada → Copiar “nome” como caminho.
+            O Backend precisa ter acesso a essa pasta (mesmo Mac).
+          </span>
+        </div>
+      }
+
+      @if (convertendo) {
+        <div class="progress-block">
+          <div class="spinner"></div>
+          <span>{{ progresso || 'Processando…' }}</span>
+        </div>
+      }
+    </section>
+
+    @if (resultado) {
+      <section class="card resultado-card">
+        <h2 class="card-title">Resultado</h2>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span class="kpi-label">XMLs encontrados</span>
+            <span class="kpi-value">{{ resultado.total_xml }}</span>
+          </div>
+          <div class="kpi kpi-ok">
+            <span class="kpi-label">PDFs criados</span>
+            <span class="kpi-value">{{ resultado.pdfs_gerados }}</span>
+          </div>
+          <div class="kpi" [class.kpi-erro]="resultado.falhas > 0">
+            <span class="kpi-label">Falhas</span>
+            <span class="kpi-value">{{ resultado.falhas }}</span>
+          </div>
+        </div>
+        <p class="resultado-msg">
+          <strong>{{ resultado.pdfs_gerados }}</strong> nota(s) convertida(s) em PDF
+          @if (resultado.pasta) {
+            na pasta <code>{{ resultado.pasta }}</code>
+          }
+        </p>
+
+        @if (resultado.erros?.length) {
+          <div class="erros">
+            <h3>Erros</h3>
+            <ul>
+              @for (e of resultado.erros; track e.xml) {
+                <li>
+                  <code>{{ e.xml }}</code> — {{ e.erro }}
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </section>
+    }
+
+    <section class="card info-card">
+      <h2 class="card-title">Sobre o modelo</h2>
+      <p class="card-desc">
+        O PDF segue o layout DANFSe v1.0 do Portal Nacional da NFS-e (mesmo modelo oficial),
+        com chave de acesso, QR Code e blocos de emitente, tomador, serviço e tributação.
+      </p>
+    </section>
+  </div>
+</div>

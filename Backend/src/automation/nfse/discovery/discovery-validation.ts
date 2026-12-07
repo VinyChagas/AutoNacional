@@ -218,7 +218,10 @@ export function fecharDescoberta(input: {
   const duplicidades = diagnosticarDuplicidades(input.registros);
   const diagnosticos = [...input.diagnosticos, ...duplicidades];
   let status = input.status;
-  if (duplicidades.some((item) => item.codigo === 'DUPLICIDADE' || item.codigo === 'CHAVE_EM_AMBAS_DIRECOES')) {
+  // DUPLICIDADE na mesma direção: a chave já é deduplicada abaixo — diagnóstico
+  // informativo, sem marcar inventário PARCIAL (paginação do portal costuma repetir
+  // borda entre páginas). CHAVE_EM_AMBAS_DIRECOES continua incompleto.
+  if (duplicidades.some((item) => item.codigo === 'CHAVE_EM_AMBAS_DIRECOES')) {
     status = agregarStatusDescoberta(status, 'DISCOVERY_INCOMPLETE');
   }
   if (input.registros.some((registro) => registro.chaveNacional == null)) {

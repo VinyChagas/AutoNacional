@@ -99,6 +99,20 @@
         <span class="nav-label">Rentabilidade</span>
       </a>
       <a
+        routerLink="/conversor"
+        routerLinkActive="active"
+        class="nav-item"
+        [attr.title]="sidebarCollapsed ? 'Conversor' : null"
+      >
+        <span class="nav-icon-wrap" [class.active]="currentRoute === 'conversor'">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6M9 17h4"/>
+          </svg>
+        </span>
+        <span class="nav-label">Conversor</span>
+      </a>
+      <a
         routerLink="/configuracoes"
         routerLinkActive="active"
         class="nav-item"
