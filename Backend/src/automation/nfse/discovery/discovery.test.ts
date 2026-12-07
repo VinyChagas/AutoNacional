@@ -406,9 +406,10 @@ describe('descoberta da listagem', () => {
     });
     expect(resultado.registros).toHaveLength(2);
     expect(resultado.inventario.documentos).toHaveLength(1);
-    expect(resultado.status).toBe('DISCOVERY_INCOMPLETE');
+    // Duplicata na mesma direção é deduplicada; não bloqueia recuperação SEFIN.
+    expect(resultado.status).toBe('DISCOVERY_COMPLETE');
     expect(resultado.diagnosticos.some((item) => item.codigo === 'DUPLICIDADE')).toBe(true);
-    expect(resultado.inventario.completude).toBe('PARCIAL');
+    expect(resultado.inventario.completude).toBe('COMPLETO');
   });
 
   it('preserva a chave encontrada nas duas direções fora do inventário confirmado', async () => {

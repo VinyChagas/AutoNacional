@@ -7,6 +7,7 @@ import { ConfiguracoesComponent } from './components/configuracoes/configuracoes
 import { ContabilidadesComponent } from './components/contabilidades/contabilidades.component';
 import { EmpresasComponent } from './components/empresas/empresas.component';
 import { RentabilidadeComponent } from './components/rentabilidade/rentabilidade.component';
+import { ConversorComponent } from './components/conversor/conversor.component';
 
 export const routes: Routes = [
   {
@@ -62,6 +63,11 @@ export const routes: Routes = [
         path: 'rentabilidade',
         component: RentabilidadeComponent,
         data: { animation: 'rentabilidade' }
+      },
+      {
+        path: 'conversor',
+        component: ConversorComponent,
+        data: { animation: 'conversor' }
       }
     ]
   }

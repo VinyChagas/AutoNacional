@@ -212,6 +212,8 @@ export class LayoutComponent implements OnInit, OnDestroy {
           this.currentRoute = 'contabilidades';
         } else if (url.includes('/rentabilidade')) {
           this.currentRoute = 'rentabilidade';
+        } else if (url.includes('/conversor')) {
+          this.currentRoute = 'conversor';
         } else if (url.includes('/configuracoes')) {
           this.currentRoute = 'configuracoes';
         }
